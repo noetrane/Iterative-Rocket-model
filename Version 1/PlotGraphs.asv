@@ -1,0 +1,52 @@
+function PlotGraphs(H, V, A, F, T)
+% This is a function to plot the height, velocity, accleartion and fuel mass of the
+% rocket. It creates 4 subplots one for height, one for velocity, one
+% for accleration, and one for fuel mass, all against time. It also labels
+% the maximum accleariton, the end valocity, the time taen to land and the
+% end fuel mass
+% It takes six inputs accleration (A), velocity (V), height (H), mass (M), drag (D) and time
+% (T)
+% It has a no outputs
+% Made by Noah Trane on 03/02/2025
+
+
+figure
+tiledlayout(4,1)
+sgtitle('Version 1: Fixed Mass and Maging Thrust Model')
+
+nexttile
+plot(T,H,'r')
+grid on
+hold on
+text(T(end), H(end), ['Time at landing is = ' num2str(T(end))])
+ylabel('height(m)')
+
+nexttile
+plot(T,V,'b')
+grid on
+grid on
+hold on
+text(T(end), V(end), ['velocity at landing is = ' num2str(V(end))])
+ylabel('velocity(m s^-1)')
+
+nexttile
+plot(T,A,'g')
+grid on
+ylabel('accleration(m s^-2)')
+hold on
+[maxA, MaxA_index] = max(A);
+text(T(MaxA_index), maxA+0.25, ['maximum accleration in m/s^2 = ' num2str(maxA)])
+[minA, MinA_index] = min(A);
+text(T(MinA_index), minA-0.25, ['minimum accleration in m/s^2 = ' num2str(minA)])
+ylabel('accleration(m)')
+
+nexttile
+plot(T,F,'c')
+grid on
+hold on
+text(T(end), F(end), ['fuelmass at landing is = ' num2str(F(end))])
+ylabel('fueal mass(kg)')
+xlabel('time(s)')
+
+
+end

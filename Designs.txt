@@ -1,0 +1,195 @@
+Version 1
+0. Clear workspace etc for new run
+1. Initialise the values.
+    1.1 Set the Model Parameters.
+    1.2 Initialise vectors to store the data to plot.
+2. Repeat for each time step while the lander is above the ground.
+    2.1 Store the data to plot later.
+    2.2 Get the thrust from the controller.
+    2.3 Run the simulator to predict what will happen over the next time step.
+        2.3.1 Calculate the acceleration and redfine state 
+            2.3.1.1 Calculate the total mass.
+            2.3.1.2 Calculate the force.
+            2.3.1.3 Use Newton's second law to calculate the acceleration.
+        2.3.2 Use Euler's method to find the position at the next step.
+        2.3.3 Use Euler's method to find the velocity at the next step.
+        2.3.4 Increase the time by dt.
+3. Plot the data and check is the rocket landed to label the end values
+
+
+Version 2
+0. Clear workspace etc for new run
+1. Initialise the values.
+    1.1 Set the Model Parameters.
+    1.2 Initialise vectors to store the data to plot.
+2. Repeat for each time step while the lander is above the ground.
+    2.1 Store the data to plot later.
+    2.2 Get the thrust from the controller.
+    2.3 Run the simulator to predict what will happen over the next time step.
+        2.3.1 2.3.1 Calculate the acceleration and redfine state   
+            2.3.1.1 Override thurst from controller if fuel mass is less then zero
+            2.3.1.2 Calculate the total mass.
+            2.3.1.3 Calculate the net force.
+            2.3.1.4 Use Newton's second law to calculate the acceleration.
+        2.3.2 Use Euler's method to find the position at the next step.
+        2.3.3 Use Euler's method to find the velocity at the next step.
+        2.3.4 Increase the time by dt.
+3. Plot the data and check is the rocket landed to label the end values
+
+Version 3
+0. Clear workspace etc for new run
+1. Initialise the values.
+    1.1 Set the Model Parameters.
+    1.2 Initialise vectors to store the data to plot.
+2. Repeat for each time step while the lander is above the ground.
+    2.1 Store the data to plot later.
+    2.2 Get the thrust from the controller.
+    2.3 Run the simulator to predict what will happen over the next time step.
+        2.3.1 Calculate the acceleration and redfine state   
+            2.3.1.1 Override thurst from controller if fuel mass is less then zero
+            2.3.1.2 Calculate the total mass.
+            2.3.1.3 Calculate the drag force
+            2.3.1.4 Calculate the total force.
+            2.3.1.5 Use Newton's second law to calculate the acceleration.
+        2.3.2 Use Euler's method to find the position at the next step.
+        2.3.3 Use Euler's method to find the velocity at the next step.
+        2.3.4 Increase the time by dt.
+3. Plot the data.
+
+Version 4
+0. Clear workspace etc for new run
+1. Initialise the values.
+    1.1 Set the Model Parameters.
+        1.1.1. Create a target velocity which should be equal to zero, and a gain equal to 1000
+    1.2 Initialise vectors to store the data to plot.
+2. Repeat for each time step while the lander is above the ground.
+    2.1 Store the data to plot later.
+    2.2 Get the thrust from the controller.
+        2.2.1. Define the thurst as some gain multiplied by the difference of target veloicty and actual current veolcity plus the weight of the rocket
+    2.3 Run the simulator to predict what will happen over the next time step.
+        2.3.1 Calculate the acceleration and redfine state   
+            2.3.1.1 Override thurst from controller if fuel mass is less then zero
+            2.3.1.2 Calculate the total mass.
+            2.3.1.3 Calculate the drag force
+            2.3.1.4 Calculate the total force.
+            2.3.1.5 Use Newton's second law to calculate the acceleration.
+        2.3.2 Use Euler's method to find the position at the next step.
+        2.3.3 Use Euler's method to find the velocity at the next step.
+        2.3.4 Increase the time by dt.
+3. Plot the data.
+
+Version 5
+0. Clear workspace etc for new run
+1. Initialise the values.
+    1.1 Set the Model Parameters.
+        1.1.1. Create a target velocity which should be equal to -1, and a gain equal to 122
+    1.2 Initialise vectors to store the data to plot.
+2. Repeat for each time step while the lander is above the ground.
+    2.1 Store the data to plot later.
+    2.2 Get the thrust from the controller.
+        2.2.1. Define the thurst as some gain multiplied by the difference of target veloicty and actual current veolcity plus the weight of the rocket
+    2.3 Run the simulator to predict what will happen over the next time step.
+        2.3.1 Calculate the acceleration and redfine state   
+            2.3.1.1 Override thurst from controller if fuel mass is less then zero
+            2.3.1.2 Calculate the total mass.
+            2.3.1.3 Calculate the drag force
+            2.3.1.4 Calculate the total force.
+            2.3.1.5 Use Newton's second law to calculate the acceleration.
+        2.3.2 Use Euler's method to find the position at the next step.
+        2.3.3 Use Euler's method to find the velocity at the next step.
+        2.3.4 Increase the time by dt.
+3. Plot the data.
+4. Check if the criteras are passed
+
+Version 6
+0. Clear workspace etc for new run
+1. Initialise the values.
+    1.1 Set the Model Parameters.
+        1.1.1. Set gain to 1000
+    1.2 Initialise vectors to store the data to plot.
+2. Repeat for each time step while the lander is above the ground.
+    2.1 Store the data to plot later.
+    2.2 Define the target velocity as -0.1 multiplied by the current slope plus the intercept
+        2.2.1. Add this to the vector of v_targets
+    2.3 Get the thrust from the controller.
+        2.3.1. Define the thurst as some gain multiplied by the difference of target veloicty and actual current veolcity plus the weight of the rocket
+    2.4 Run the simulator to predict what will happen over the next time step.
+        2.4.1 Calculate the acceleration and redfine state   
+            2.4.1.1 Override thurst from controller if fuel mass is less then zero
+            2.4.1.2 Calculate the total mass.
+            2.4.1.3 Calculate the drag force
+            2.4.1.4 Calculate the total force.
+            2.4.1.5 Use Newton's second law to calculate the acceleration.
+        2.4.2 Use Euler's method to find the position at the next step.
+        2.4.3 Use Euler's method to find the velocity at the next step.
+        2.4.4 Increase the time by dt.
+3. Plot the data.
+4. Check if the criteras are passed
+
+Version 7
+0. Clear workspace etc for new run
+1. Initialise the values.
+    1.1 Set the Model Parameters.
+        1.1.1. Define the split points,
+        1.1.2. Find the coefficents of the PWL lines using LineCoeffs function
+    1.2 Initialise vectors to store the data to plot.
+2. Repeat for each time step while the lander is above the ground.
+    2.1 Store the data to plot later.
+    2.2 Get the targte velocity from the PWL lines
+        2.2.1. Add this to the vector of v_targets
+    2.3 Get the thrust from the controller.
+        2.3.1. Define the thurst as some gain multiplied by the difference of target veloicty and actual current veolcity plus the weight of the rocket
+    2.4 Run the simulator to predict what will happen over the next time step.
+        2.4.1 Calculate the acceleration and redfine state   
+            2.4.1.1 Override thurst from controller if fuel mass is less then zero
+            2.4.1.2 Calculate the total mass.
+            2.4.1.3 Calculate the drag force
+            2.4.1.4 Calculate the total force.
+            2.4.1.5 Use Newton's second law to calculate the acceleration.
+        2.4.2 Use Euler's method to find the position at the next step.
+        2.4.3 Use Euler's method to find the velocity at the next step.
+        2.4.4 Increase the time by dt.
+3. Plot the data.
+4. Check if the criteras are passed
+
+Version 8
+0. Clear workspace etc for new run
+1. Initialise the values.
+    1.1 Set the Model Parameters.
+        1.1.1. Define the split points,
+        1.1.2. Find the coefficents of the PWL lines using LineCoeffs function
+    1.2 Initialise vectors to store the data to plot.
+2. Repeat for each time step while the lander is above the ground.
+    2.1 Store the data to plot later.
+    2.2 Get the target velocity from the PWL lines
+        2.2.1. Add this to the vector of v_targets
+    2.3 Get the thrust from the controller.
+        2.3.1. Define the thurst as some gain multiplied by the difference of target veloicty and actual current veolcity plus the weight of the rocket
+    2.4 Run the simulator to predict what will happen over the next time step.
+        2.4.1 Calculate the acceleration and redfine state   
+            2.4.1.1 Override thurst from controller if fuel mass is less then zero
+            2.4.1.2 Calculate the total mass.
+            2.4.1.3 Calculate the drag force
+            2.4.1.4 Calculate the total force.
+            2.4.1.5 Use Newton's second law to calculate the acceleration.
+        2.4.2 Use Euler's method to find the position at the next step.
+        2.4.3 Use Euler's method to find the velocity at the next step.
+        2.4.4 Increase the time by dt.
+3. Plot the data.
+4. Check if the criteras are passed
+5. output the landing velocity, maximum accleration adn fuel remianing
+
+
+Version 8: invetsiagtePWLs build
+0. Clear workspace etc for new run
+1. Define the vectors which we will be plotting
+2.  Create a figure with three tiles
+3. Loop over each possible split targte veloicty value
+    3.1. Define the H and Vpoints
+    3.2. Find intercepts and slopes, store as data structure lineCoeffs
+    3.3. For full range of heights (m), find the corresponding velocities (m/s), using function getPWLval
+    3.4. Add results to the vectors for later plotting
+4. Plot 3 original points to show fixed points where lines should pass through
+    4.1. Plot the landing velocity with PWLs
+    4.2. Plot the maximum acceleration with PWLs
+    4.3. Plot the fuel remaining with PWLs

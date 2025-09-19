@@ -1,0 +1,115 @@
+% A design for a simulated rocket landing. In this first iteartion we assume that
+% the thrust is constant and so is the mass. 
+% Simulation uses Euler's Method to predict next steps. 
+% Lander starts at 3000 metres high, and hopes to land gently by use of a controller.
+% Made by Noe Trane on the 03/03/2025
+
+% **** Main Script *****
+
+%% 0. Clear workspace etc for new run
+clc
+close all
+clear variables
+
+
+%% 1. Initialise the values.
+
+% Set the Model Parameters
+
+%    1.1 Set the Model Parameters.
+state.fixedmass = 500; % Rocket Mass with no fuel kg
+state.fuelmass = 1500; % fuel mass kg
+state.g = 9.81; % Acceleration due to gravity m s^-2
+state.a = -state.g; % Acceleration m s^-2
+state.v = -300; % Velocity m /s
+state.h = 3000; % Height m
+state.t = 0; % Time s
+state.dt = 0.1; % Step size s
+k = 0; % a constant which will be used to count iterations in the while loop
+N = 600; % The number of iteartions we will be performing
+landed = false; % A bool experssion to see if the rocket has landed before the end of the iterations
+
+%    1.2 Initialise vectors to store the data to plot.
+H = NaN(1,N); % vector of the heights of rocket (m)
+V = NaN(1,N); % vector of the velocities of rocket (m s^-1)
+A = NaN(1,N); % vector of the acclerations of rocket (m s^-2)
+F = NaN(1,N); % vector of the fuel of rocket (kg)
+T = NaN(1,N); % vector of the time (s)
+ 
+
+%% 2. Repeat for each time step while the lander is above the ground.
+while (state.h > 0 && k < N)
+
+%    2.1 Store the data to plot later.
+k = k + 1;
+H(k) = state.h;
+V(k) = state.v;
+A(k) = state.a;
+F(k) = state.fuelmass;
+T(k) = state.t;
+
+%    2.2 Get the thrust from the controller.
+Thrust = ThrustControl();
+
+%    2.3 Run the simulator to predict what will happen over the next time step.
+newstate = simulator(Thrust,state);
+state = newstate;
+
+end
+
+%% 3. Plot the data and check is the rocket landed to label the end values
+H = H(1:k);
+V = V(1:k);
+A = A(1:k);
+F = F(1:k);
+T = T(1:k);
+
+if k < N
+    landed = true;
+end
+
+PlotGraphs(H, V, A, F, T, landed);
+
+
+%% Functions for the main scirpt
+
+function Thrust = ThrustControl()
+% A function which computes the thurst of the rocket
+% It takes no input
+% It has one output, the thurst.
+
+    Thrust = 10000; 
+end
+
+
+function newstate = simulator(Thrust,state)
+% A function which simulates change in the variable by using current
+% vairables and applying a small time step dt to find new variables
+% It takes two inputs, the thurst and the state which itself is a data
+% structure
+% It has 1 output, a data sturcture called newstate
+
+
+%       2.3.1 Calculate the acceleration and redfine state
+newstate = state;
+
+%       2.3.1.1 Calculate the total mass.
+newstate.total_mass = newstate.fixedmass + newstate.fuelmass;
+
+%       2.3.1.2 Calculate the force.
+newstate.force = newstate.total_mass * -state.g + Thrust;
+
+%       2.3.1.3 Use Newton's second law to calculate the acceleration.
+newstate.a = newstate.force / newstate.total_mass;
+
+%       2.3.2 Use Euler's method to find the position at the next step.
+newstate.h = state.h + state.dt * state.v;
+
+%       2.3.3 Use Euler's method to find the velocity at the next step.
+newstate.v = state.v + state.dt * newstate.a;
+
+%       2.3.4 Increase the time by dt.
+newstate.t = state.t + state.dt;
+
+end
+
